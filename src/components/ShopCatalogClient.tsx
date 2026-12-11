@@ -21,7 +21,12 @@ export function ShopCatalogClient({
   initialAge?: string;
   initialQuery?: string;
 }) {
-  const brands = useMemo(() => getBrandList(), []);
+  const brands = useMemo(() => {
+    const existing = getBrandList();
+    const map = new Map(existing.map((b) => [b.name, b.count]));
+    const ordered = ["Munchkin", "Nuby", "Brushbaby", "Babybio"];
+    return ordered.map((name) => ({ name, count: map.get(name) || 0 }));
+  }, []);
   const [collection, setCollection] = useState<string>(initialCollection || "all");
   const [brand, setBrand] = useState<string>(initialBrand || "all");
   const [age, setAge] = useState<string>(initialAge || "all");
@@ -200,16 +205,25 @@ export function ShopCatalogClient({
         </p>
 
         {filtered.length === 0 ? (
-          <div className="rounded-3xl border-2 border-[#F27D63]/15 bg-white py-16 text-center">
+          <div className="rounded-3xl border-2 border-[#F27D63]/15 bg-white px-6 py-14 text-center">
             <p className="font-display text-2xl font-bold text-[#3A2B26]">
-              Хайлтад тохирох бараа олдсонгүй
+              {brand === "Babybio" || brand === "Brushbaby"
+                ? `${brand} брэндийн бараа нэрийн дэлгүүр болон утсаар захиалга авч байна`
+                : "Хайлтад тохирох бараа олдсонгүй"}
             </p>
+            {(brand === "Babybio" || brand === "Brushbaby") && (
+              <p className="mx-auto mt-2 max-w-lg text-xs font-semibold leading-relaxed text-[#7A6760]">
+                {brand === "Babybio"
+                  ? 'Babybio органик сүү, каш, нухаш захиалах бол 8008-6710 дугаарт залгах эсвэл Яармаг, Food City 3 давхар "GGI Plus" нэрийн дэлгүүрт хандаарай.'
+                  : 'Brush-Baby шүдний сойз, оо захиалах бол 8008-6310 дугаарт залгах эсвэл Яармаг, Food City 3 давхар "GGI Plus" нэрийн дэлгүүрт хандаарай.'}
+              </p>
+            )}
             <button
               type="button"
               onClick={resetAll}
-              className="mt-4 rounded-full bg-[#F27D63] px-6 py-2.5 text-xs font-extrabold text-white"
+              className="mt-5 rounded-full bg-[#F27D63] px-6 py-2.5 text-xs font-extrabold text-white hover:bg-[#D96248]"
             >
-              Бүх бараа харах
+              Бэлэн байгаа бүх бараа харах ({products.length})
             </button>
           </div>
         ) : (

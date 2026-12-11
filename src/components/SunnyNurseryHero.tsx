@@ -139,8 +139,34 @@ export function SunnyNurseryHero({
               </span>
             </div>
 
+            {/* Official Brands Strip visible right at the top above the fold */}
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#7A6760]">
+                Албан ёсны брэнд:
+              </span>
+              {[
+                { name: "Munchkin", img: "/images/brands/munchkin.jpg", href: "/shop?brand=Munchkin" },
+                { name: "Nuby", img: "/images/brands/nuby.jpg", href: "/shop?brand=Nuby" },
+                { name: "Brushbaby", img: "/images/brands/brushbaby.jpg", href: "/shop?brand=Brushbaby" },
+                { name: "Babybio", img: "/images/brands/babybio.jpg", href: "/shop?brand=Babybio" },
+              ].map((b) => (
+                <Link
+                  key={b.name}
+                  href={b.href}
+                  className="group inline-flex items-center gap-2 rounded-full border-2 border-white bg-white/95 py-1 pl-1 pr-3 text-xs font-extrabold text-[#3A2B26] shadow-sm transition hover:-translate-y-0.5 hover:border-[#F27D63]"
+                >
+                  <img
+                    src={b.img}
+                    alt={b.name}
+                    className="h-7 w-7 rounded-full object-cover"
+                  />
+                  <span>{b.name}</span>
+                </Link>
+              ))}
+            </div>
+
             {/* CTAs */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 href="/shop"
                 className="inline-flex items-center gap-2 rounded-full bg-[#F27D63] px-7 py-3.5 text-xs font-extrabold text-white shadow-[0_12px_28px_-6px_rgba(242,125,99,0.8)] transition hover:bg-[#D96248]"
