@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  /* GGI baby / Munchkin Mongolia Palette: Sunny Cloud Milk + Peekaboo Bunny Peach + Mint Splash + Honey */
+  --bg-cloud: #FFFBF5;
+  --bg-peach-milk: #FFF0E4;
+  --bg-mint-dew: #E9F8F2;
+  --peach-coral: #F27D63;
+  --peach-deep: #D96248;
+  --rosy-pink: #F59AB3;
+  --mint: #38B593;
+  --honey: #F8C548;
+  --cocoa: #3A2B26;
+  --cocoa-muted: #7A6760;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cloud);
+  color: var(--cocoa);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-cloud);
+  color: var(--cocoa);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
+/* Soft bouncy baby cloud card hover */
+.baby-card {
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.32s ease,
+    border-color 0.25s ease;
+}
+
+.baby-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 42px -18px rgba(242, 125, 99, 0.28);
+}
+
+/* Gentle floating bunny / cloud bob */
+@keyframes soft-bob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.5deg);
+  }
+}
+
+.bunny-bob {
+  animation: soft-bob 5s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
